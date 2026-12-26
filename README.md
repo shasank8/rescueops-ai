@@ -77,3 +77,13 @@ Codex assisted with reading the brief, planning, drafting discovery, writing the
 
 [Discovery](docs/discovery.md) · [Architecture](ARCHITECTURE.md)
 
+
+### Brand policies
+
+Set BRAND_POLICIES_JSON to a JSON object before boot. Example for a fictional brand:
+
+~~~json
+{"Example":{"tone":"formal","languages":["en","hi"],"actions":["reattempt","address_update","rto"]}}
+~~~
+
+Allowed tones are neutral, friendly and formal. Languages are en, hi, hinglish and ta. Actions additionally include prepaid. Unsupported language or action requests pass to a person. STOP always works. The example boAt and Mamaearth greeting styles are illustrative. No brand restrictions are assumed without configuration.

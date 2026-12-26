@@ -4,6 +4,7 @@ import datetime as dt
 import re
 from uuid import uuid4
 from phrases import say
+from brands import policy, greeting
 from intent import language, intent
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
@@ -40,7 +41,12 @@ def start(e):
         reminded=False,
     )
     key = OPEN.get(c["reason"], "redirect")
-    return c, e["brand"] + " · " + say(c, key) + (
+    langs, actions, _ = policy(c["brand"])
+    if c["lang"] not in langs:
+        c["lang"] = langs[0]
+    if key == "prepaid" and "prepaid" not in actions:
+        key = "slot"
+    return c, greeting(c["brand"], c["lang"]) + e["brand"] + " · " + say(c, key) + (
         " " + say(c, "slot") if key in ("miss", "future") else ""
     )
 
@@ -121,6 +127,9 @@ def address(c, raw, pin_check):
 
 
 def proposal(c, kind, body, summary):
+    if kind != "opt_out" and kind not in policy(c["brand"])[1]:
+        c.update(state="human", outcome="handoff")
+        return say(c, "human")
     c["pending"] = dict(
         kind=kind, path=ROUTES[kind], body=body, id=uuid4().hex, summary=summary
     )
@@ -141,7 +150,18 @@ def turn(c, text, pin_check, today=None):
         return
     if c["state"] in ("closed", "resolved", "human", "writing"):
         return
-    c["lang"] = language(s, c["lang"])
+    langs, actions, _ = policy(c["brand"])
+    detected = language(s, c["lang"])
+    if detected in langs:
+        c["lang"] = detected
+    else:
+        kind = "human"
+    if c.get("pending") and c["pending"]["kind"] not in actions:
+        kind = "human"
+    if kind == "human":
+        c.pop("pending", None)
+        c.update(state="human", outcome="handoff")
+        return say(c, "human")
     f = c["fields"]
     if re.fullmatch(YES, s):
         if c["state"] == "confirm":
@@ -159,9 +179,6 @@ def turn(c, text, pin_check, today=None):
             return say(c, "slot")
     c.pop("pending", None)
     c["state"] = "open"
-    if kind == "human":
-        c.update(state="human", outcome="handoff")
-        return say(c, "human")
     day, slot = date_slot(s, today)
     if kind in ("no_promise", "close_politely"):
         if kind == "close_politely":

@@ -45,6 +45,21 @@ class Checks(unittest.TestCase):
         self.assertIsNone(self.send("yes"))
         self.assertIsNone(due(self.c, 3601))
 
+    @patch.dict("brands.PROFILES", {"Restricted": {"actions": ["rto"]}})
+    def test_brand_limits(self):
+        self.c["brand"] = "Restricted"
+        self.send("Switch to prepaid")
+        self.assertEqual(self.c["state"], "human")
+        self.assertNotIn("pending", self.c)
+        self.send("STOP")
+        self.assertEqual(self.c["pending"]["kind"], "opt_out")
+
+    @patch.dict("brands.PROFILES", {"Limited": {"languages": ["en"]}})
+    def test_language_handoff(self):
+        self.c["brand"] = "Limited"
+        self.send("कल शाम")
+        self.assertEqual(self.c["state"], "human")
+
     def test_sunday(self):
         self.send("kal shaam")
         self.assertNotIn("pending", self.c)
