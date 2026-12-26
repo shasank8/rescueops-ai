@@ -4,9 +4,13 @@
 <body>
 <header><strong><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#bafa68"/><path d="M7 12l9-5 9 5v9l-9 5-9-5zM7 12l9 5 9-5M16 17v9M12 10l8 5" fill="none" stroke="#163430" stroke-width="2" stroke-linejoin="round"/></svg>RescueOps</strong><nav><button class="selected" data-filter="">Inbox</button><button data-filter="human">Needs a human</button><button data-filter="resolved">Resolved</button></nav><span class="live" id="live">Connecting</span><span class="avatar">OP</span></header>
 <main>
-<div class="heading"><div><small>LAST MILE &nbsp; / &nbsp; INDIA</small><h1>Delivery recovery</h1></div><div><button id="refresh">↻ Refresh</button> <button id="demo">＋ New demo</button></div></div>
+<div class="heading"><div><small>LAST MILE &nbsp; / &nbsp; INDIA</small><h1>Delivery recovery</h1></div><div><button id="insights">Insights</button> <button id="refresh">↻ Refresh</button> <button id="demo">＋ New demo</button></div></div>
 <section id="stats"></section>
-<div id="desk">
+<div id="analysis" hidden>
+<article><small>LIVE INBOX</small><h2>Why deliveries failed</h2><p>Choose an issue to filter the inbox.</p><div id="breakdown"></div></article>
+<article><small>OFFLINE EVALUATION</small><h2 id="score">Sample conversations</h2><p>Development samples · simulated transport system</p><div id="replay"></div></article>
+<article><small>RECOVERY ECONOMICS</small><h2 id="rescues"></h2><p id="cost"></p><label for="spend">Explore total pilot spend (₹)</label><input id="spend" type="number" min="0" step="any" placeholder="Enter hypothetical spend"><p id="estimate"></p></article>
+</div><div id="desk">
 <article>
 <div class="panel"><h2>Shipments <b id="count"></b></h2><button id="clear">Reset filters</button></div>
 <div id="filters"><input id="search" placeholder="Search AWB, brand, city" aria-label="Search shipments"><select id="status" aria-label="Status"><option value="">All statuses</option></select><select id="reason" aria-label="Reason"><option value="">All issues</option></select><select id="lang" aria-label="Language"><option value="">Language</option></select></div>
@@ -20,7 +24,7 @@
 <div id="feed" aria-live="polite"></div>
 <form id="compose"><div><select id="role" aria-label="Write as"><option value="customer">Customer simulator</option><option value="operator">Operator</option></select><span>Sandbox · use fictional data</span></div><div><input id="msg" required maxlength="700" autocomplete="off" placeholder="Reply as the customer…" aria-label="Your message"><button id="send" aria-label="Send message">➤</button></div></form>
 </article></div>
-<p class="note" id="cost"></p><p class="note">Pilot sandbox · Recovery counts accepted reattempts, address changes and prepaid requests. Final delivery is tracked separately by the courier.</p>
+<p class="note">Pilot sandbox · Recovery counts accepted reattempts, address changes and prepaid requests. Final delivery is tracked separately by the courier.</p>
 </main><div id="toast" role="status" hidden></div>
 <dialog id="create"><h2>Try a fresh delivery</h2><p>Creates a synthetic shipment in the TMS sandbox.</p>
 <label>Failure reason<select id="newReason"></select></label><label>Language<select id="newLang"></select></label>

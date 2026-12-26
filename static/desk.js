@@ -81,6 +81,7 @@ function stats() {
     const mid = Math.floor(times.length / 2)
     const median = times.length ? (times[mid] + times[Math.floor((times.length - 1) / 2)]) / 2 : 0
     $("cost").textContent = settings.spend > 0 && recovered ? "₹" + (settings.spend / recovered).toFixed(2) + " per accepted recovery · ₹" + settings.spend + " recorded spend" : "Local inference · No model API fees. Set pilot spend to estimate cost per recovery."
+    updateInsights(recovered)
     const cards = [
         ["Contacted", all.length.toLocaleString(), "First message sent"],
         ["Resolved", resolved.length, all.filter(r => r.state === "human").length + " need a human"],
@@ -277,3 +278,47 @@ api("settings").then(s => {
     refresh()
 })
 setInterval(refresh, 15000)
+function bar(label, value, total, caption, onSelect) {
+    const row = element(onSelect ? "button" : "div", "bar", "")
+    const track = element("span","track","")
+    const fill = element("span","fill","")
+    fill.style.width = (total ? 100 * value / total : 0) + "%"
+    track.append(fill)
+    row.append(element("span","",label),element("span","",caption),track)
+    if (onSelect) row.onclick = onSelect
+    return row
+}
+
+function updateInsights(recovered) {
+    $("breakdown").replaceChildren()
+    const counts = Object.keys(issues).map(key => [key, all.filter(r => r.reason === key).length])
+    for (const [key,n] of counts.sort((a,b) => b[1]-a[1])) {
+        $("breakdown").append(bar(issues[key], n, all.length, n.toLocaleString(), () => {
+            $("clear").click()
+            $("reason").value = key
+            reset()
+            $("desk").scrollIntoView({behavior:"smooth"})
+        }))
+    }
+    $("rescues").textContent = recovered + " accepted recoveries"
+    $("spend").oninput = () => {
+        const amount = $("spend").valueAsNumber
+        $("estimate").textContent = !recovered ? "Cost per recovery is available after the first recovery." :
+            Number.isFinite(amount) && amount >= 0 ? "Scenario · ₹" + (amount / recovered).toFixed(2) + " per recovery" : "Pilot target · ₹10 or less per recovery"
+    }
+    $("spend").oninput()
+}
+
+$("insights").onclick = () => {
+    $("analysis").hidden = !$("analysis").hidden
+    $("insights").setAttribute("aria-expanded", String(!$("analysis").hidden))
+}
+fetch("/static/replay.json").then(r => r.json()).then(rows => {
+    let passed = 0, total = 0
+    for (const [lang,result] of Object.entries(rows)) {
+        passed += result.passed
+        total += result.total
+        $("replay").append(bar(languages[lang],result.passed,result.total,result.passed+" / "+result.total))
+    }
+    $("score").textContent = passed+" / "+total+" cases passed"
+}).catch(() => $("score").textContent = "Replay results unavailable")

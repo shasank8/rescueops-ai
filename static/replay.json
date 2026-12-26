@@ -1,0 +1,18 @@
+{
+  "en": {
+    "total": 94,
+    "passed": 94
+  },
+  "hinglish": {
+    "total": 88,
+    "passed": 88
+  },
+  "hi": {
+    "total": 69,
+    "passed": 69
+  },
+  "ta": {
+    "total": 49,
+    "passed": 49
+  }
+}

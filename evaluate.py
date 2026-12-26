@@ -60,3 +60,16 @@ if __name__ == "__main__":
     print(len(rows) - len(misses), "/", len(rows), "passed")
     print(Counter(x["gold"]["action"] for x in misses))
     print([x["conversation_id"] for x in misses][:25])
+
+    if "--report" in sys.argv:
+        totals = Counter(x["language"] for x in rows)
+        failed = Counter(x["language"] for x in misses)
+        with open("static/replay.json", "w", encoding="utf8") as out:
+            json.dump(
+                {
+                    lang: {"total": n, "passed": n - failed[lang]}
+                    for lang, n in totals.items()
+                },
+                out,
+                indent=2,
+            )
