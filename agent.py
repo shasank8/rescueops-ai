@@ -115,13 +115,27 @@ def address(c, raw, pin_check):
     elif "," in text and re.search("ke paas|के पास|அருகில்", text, re.I):
         text, mark = text.rsplit(",", 1)
         f["landmark"] = re.split("ke paas|के पास|அருகில்", mark, flags=re.I)[0].strip()
+    previous = f.get("line1", "")
     if re.search(r"\d", text):
         f["line1"] = text.strip(" ,.")
+    elif previous.isdigit() and text and not re.fullmatch(r"(?i)sorry|it is|pin", text):
+        f["line1"] = previous + ", " + text.strip(" ,.")
     if pins:
         f.pop("pincode", None)
-        if len(pins[-1]) != 6 or not pin_check(pins[-1]):
+        if len(pins[-1]) != 6:
             return "badpin"
+        if pins[-1].startswith("0"):
+            return "unknown_pin"
+        available = pin_check(pins[-1])
+        if not available:
+            return "unknown_pin" if available is None else "unserved"
         f["pincode"] = pins[-1]
+    if f.get("line1", "").isdigit():
+        return (
+            "short_address"
+            if not f.get("pincode") and not f.get("landmark")
+            else "street"
+        )
     if not all(f.get(k) for k in ("line1", "landmark", "city", "pincode")):
         return "address_update"
 
@@ -194,7 +208,13 @@ def turn(c, text, pin_check, today=None):
     if kind == "address_update" or (
         not (day or slot)
         and (c.get("flow") == "address" or c["reason"] == "ADDRESS_ISSUE")
-        and re.search(r"\d|near|पास|அருகில்", s)
+        and (
+            re.search(r"\d|near|पास|அருகில்", s)
+            or (
+                f.get("line1", "").isdigit()
+                and re.search("street|road|lane|gali|नगर|தெரு", s)
+            )
+        )
     ):
         if c.get("flow") != "address":
             c["fields"] = {}

@@ -60,6 +60,20 @@ class Checks(unittest.TestCase):
         self.send("कल शाम")
         self.assertEqual(self.c["state"], "human")
 
+    def test_house_number_alone(self):
+        self.c["reason"] = "ADDRESS_ISSUE"
+        self.assertIn("Address not found", self.send("12"))
+        self.send("near Metro, PIN 411021")
+        self.assertNotIn("pending", self.c)
+        self.send("Main Road")
+        self.assertEqual(self.c["pending"]["body"]["line1"], "12, Main Road")
+
+    def test_pin_errors(self):
+        self.c["reason"] = "ADDRESS_ISSUE"
+        self.assertIn("PIN not found", self.send("000000"))
+        self.assertIn("don’t deliver", self.send("999999"))
+        self.assertNotIn("pending", self.c)
+
     def test_sunday(self):
         self.send("kal shaam")
         self.assertNotIn("pending", self.c)

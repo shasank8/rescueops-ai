@@ -79,7 +79,10 @@ class TMS:
         raise Failure("No open delivery found")
 
     def pin(self, code):
-        return self.call("/pincodes/" + code).get("serviceable") is True
+        result = self.call("/pincodes/" + code)
+        if result.get("valid") is False:
+            return None
+        return result.get("serviceable") is True
 
     def write(self, awb, action):
         return self.call(

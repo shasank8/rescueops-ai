@@ -1,5 +1,9 @@
 # Each row follows English, Roman Hindi, Hindi, Tamil.
 COPY = {
+    "short_address": "Address not found with just the house number. Please add the street, a nearby landmark and a six-digit PIN.|Sirf house number se address nahi mila. Street, landmark aur 6 digit PIN bhejein.|सिर्फ मकान नंबर से पता नहीं मिला। गली, नज़दीकी पहचान और छह अंकों का पिन भेजें।|வீட்டு எண்ணை மட்டும் வைத்து முகவரியைக் கண்டறிய முடியவில்லை. தெரு, அடையாளம் மற்றும் ஆறு இலக்க பின்கோடு அனுப்பவும்.",
+    "street": "Please add the street or locality.|Street ya area batayein.|गली या इलाका बताएं।|தெரு அல்லது பகுதியைச் சொல்லவும்.",
+    "unserved": "We don’t deliver to this PIN. Please share a different delivery address and PIN.|Is PIN par delivery nahi hoti. Doosra address aur PIN bhejein.|इस पिन पर डिलीवरी नहीं होती। दूसरा पता और पिन भेजें।|இந்த பின்கோடில் சேவை இல்லை. வேறு முகவரி மற்றும் பின்கோடு அனுப்பவும்.",
+    "unknown_pin": "PIN not found. Please check the six digits and try again.|PIN nahi mila. 6 digit PIN check karein.|पिन नहीं मिला। छह अंक जाँचकर दोबारा भेजें।|பின்கோடு கிடைக்கவில்லை. ஆறு இலக்கங்களைச் சரிபார்க்கவும்.",
     "human": "I’ve passed this chat to the delivery team.|Chat delivery team ko bhej di hai.|यह चैट डिलीवरी टीम को सौंप दी गई है।|இந்த உரையாடல் விநியோகக் குழுவிடம் ஒப்படைக்கப்பட்டது.",
     "slot": "When should we try again? Choose a date and morning, afternoon or evening.|Delivery kis din aur kis waqt karein? Subah, dopahar ya shaam?|डिलीवरी किस दिन और कब करें? सुबह, दोपहर या शाम?|எந்த நாள், எந்த நேரம் வரலாம்? காலை, மதியம் அல்லது மாலை?",
     "miss": "We couldn't reach you.|Aapse baat nahi ho paayi.|आपसे संपर्क नहीं हो पाया।|உங்களைத் தொடர்பு கொள்ள முடியவில்லை.",
