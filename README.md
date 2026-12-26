@@ -87,3 +87,11 @@ Set BRAND_POLICIES_JSON to a JSON object before boot. Example for a fictional br
 ~~~
 
 Allowed tones are neutral, friendly and formal. Languages are en, hi, hinglish and ta. Actions additionally include prepaid. Unsupported language or action requests pass to a person. STOP always works. The example boAt and Mamaearth greeting styles are illustrative. No brand restrictions are assumed without configuration.
+
+## Review the pilot
+
+Open **Insights** for the live issue distribution. Selecting a bar filters the inbox. The cost calculator uses hypothetical spend and does not change recorded spend. The offline language results come from static/replay.json. Regenerate with python evaluate.py path/to/pilot.zip --report after changing the agent.
+
+Start **New demo**, then open **Customer view** from the conversation panel. The separate tab simulates a customer device. The inbox and customer view share the same conversation. Use the customer tab to test a correction, confirmation or request for a person. Public demo links are for fictional data only.
+
+Codex also helped add brand policies, the Insights view and the mobile simulator. Checks included policy regression tests, replay and a mobile-width browser test.
