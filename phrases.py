@@ -1,5 +1,6 @@
 # Each row follows English, Roman Hindi, Hindi, Tamil.
 COPY = {
+    "human": "I’ve passed this chat to the delivery team.|Chat delivery team ko bhej di hai.|यह चैट डिलीवरी टीम को सौंप दी गई है।|இந்த உரையாடல் விநியோகக் குழுவிடம் ஒப்படைக்கப்பட்டது.",
     "slot": "When should we try again? Choose a date and morning, afternoon or evening.|Delivery kis din aur kis waqt karein? Subah, dopahar ya shaam?|डिलीवरी किस दिन और कब करें? सुबह, दोपहर या शाम?|எந்த நாள், எந்த நேரம் வரலாம்? காலை, மதியம் அல்லது மாலை?",
     "miss": "We couldn't reach you.|Aapse baat nahi ho paayi.|आपसे संपर्क नहीं हो पाया।|உங்களைத் தொடர்பு கொள்ள முடியவில்லை.",
     "future": "You requested a later delivery.|Aapne baad mein delivery maangi thi.|आपने बाद में डिलीवरी मांगी थी।|பிறகு வரச் சொன்னீர்கள்.",

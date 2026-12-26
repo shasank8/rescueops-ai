@@ -89,10 +89,21 @@ def language(s, old):
 
 def intent(s):
     if re.search(
-        r"^(stop[.! ]*$|stop please|stop all|stop messages|stop (?:sending|texting|messaging|bhejna)|unsubscribe)|do not contact|don't message|band karo|मैसेज बंद|செய்தி அனுப்ப வேண்டாம்",
+        r"\b(?:please |pls )?stop (?:contacting|messaging|texting|sending)|no more messages|do not message|don.t contact|please unsubscribe|^(?:please |pls )?stop[.! ]*$|^(stop[.! ]*$|stop please|stop all|stop messages|stop (?:sending|texting|messaging|bhejna)|unsubscribe)|do not contact|don't message|band karo|मैसेज बंद|செய்தி அனுப்ப வேண்டாம்",
         s,
     ):
         return "opt_out"
+    if re.search(
+        r"\b(?:human|real person|live agent|customer care|operator)\b|insaan se|इंसान से|மனிதரிடம்",
+        s,
+    ):
+        return "human"
+    # Negative instructions override payment/return keywords.
+    if re.search(
+        r"(?:do not|don.t|cannot|can.t|won.t|never|not able to|not going to|no) (?:want to |wish to |want |use )?(?:pay|switch|prepaid|online|upi|cancel|return|send it back)|(?:online|prepaid|cancel|wapas) (?:nahi|mat)|ऑनलाइन नहीं|रद्द मत|ரத்து வேண்டாம்",
+        s,
+    ):
+        return "redirect"
     if re.search("refund|discount|free delivery|cashback|छूट|रिफंड|தள்ளுபடி", s):
         return "no_promise"
     if re.search(

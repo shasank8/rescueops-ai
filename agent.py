@@ -159,6 +159,9 @@ def turn(c, text, pin_check, today=None):
             return say(c, "slot")
     c.pop("pending", None)
     c["state"] = "open"
+    if kind == "human":
+        c.update(state="human", outcome="handoff")
+        return say(c, "human")
     day, slot = date_slot(s, today)
     if kind in ("no_promise", "close_politely"):
         if kind == "close_politely":

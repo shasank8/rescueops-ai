@@ -22,6 +22,29 @@ class Checks(unittest.TestCase):
     def send(self, text):
         return turn(self.c, text, lambda p: p == "411021", dt.date(2026, 12, 26))
 
+    def test_negated_actions(self):
+        for text in (
+            "I do not want to cancel",
+            "I cannot pay online",
+            "cancel mat karo",
+            "I do not want to pay online",
+        ):
+            self.send(text)
+            self.assertNotIn("pending", self.c)
+
+    def test_polite_stop_overrides_pending(self):
+        self.send("Monday evening")
+        self.send("Please stop messaging me")
+        self.assertEqual(self.c["pending"]["kind"], "opt_out")
+
+    def test_requested_handoff(self):
+        self.send("Monday evening")
+        self.send("I want to speak to a human")
+        self.assertEqual(self.c["state"], "human")
+        self.assertNotIn("pending", self.c)
+        self.assertIsNone(self.send("yes"))
+        self.assertIsNone(due(self.c, 3601))
+
     def test_sunday(self):
         self.send("kal shaam")
         self.assertNotIn("pending", self.c)

@@ -1,5 +1,7 @@
 # RescueOps AI
 
+[Open the live delivery desk](https://rescueops-ai-production.up.railway.app/) · Choose **New demo** to begin a fresh sandbox conversation.
+
 A multilingual web desk for failed cash-on-delivery shipments. It polls the Dellivery sandbox, asks the customer to confirm a recovery action and records the transport system's response in the shipment timeline.
 
 ## Try it in two minutes
@@ -74,3 +76,4 @@ The [official pilot pack](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797841
 Codex assisted with reading the brief, planning, drafting discovery, writing the backend, interface, tests and deployment files, troubleshooting and documentation. Pilot examples informed the language rules. Checks included offline replay, unit tests, sandbox timeline inspection, HTTP tests and browser interaction. The running assistant uses similarity matching and explicit policy rules. It does not call a hosted model.
 
 [Discovery](docs/discovery.md) · [Architecture](ARCHITECTURE.md)
+
