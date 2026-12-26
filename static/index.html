@@ -4,7 +4,7 @@
 <body>
 <header><strong><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#bafa68"/><path d="M7 12l9-5 9 5v9l-9 5-9-5zM7 12l9 5 9-5M16 17v9M12 10l8 5" fill="none" stroke="#163430" stroke-width="2" stroke-linejoin="round"/></svg>RescueOps</strong><nav><button class="selected" data-filter="">Inbox</button><button data-filter="human">Needs a human</button><button data-filter="resolved">Resolved</button></nav><span class="live" id="live">Connecting</span><span class="avatar">OP</span></header>
 <main>
-<div class="heading"><div><small>LAST MILE &nbsp; / &nbsp; INDIA</small><h1>Delivery recovery</h1></div><button id="refresh">↻ &nbsp; Refresh</button></div>
+<div class="heading"><div><small>LAST MILE &nbsp; / &nbsp; INDIA</small><h1>Delivery recovery</h1></div><div><button id="refresh">↻ Refresh</button> <button id="demo">＋ New demo</button></div></div>
 <section id="stats"></section>
 <div id="desk">
 <article>
@@ -20,7 +20,9 @@
 <div id="feed" aria-live="polite"></div>
 <form id="compose"><div><select id="role" aria-label="Write as"><option value="customer">Customer simulator</option><option value="operator">Operator</option></select><span>Sandbox · use fictional data</span></div><div><input id="msg" required maxlength="700" autocomplete="off" placeholder="Reply as the customer…" aria-label="Your message"><button id="send" aria-label="Send message">➤</button></div></form>
 </article></div>
-<p class="note">Pilot sandbox · Recovery counts accepted reattempts, address changes and prepaid requests. Final delivery is tracked separately by the courier.</p>
+<p class="note" id="cost"></p><p class="note">Pilot sandbox · Recovery counts accepted reattempts, address changes and prepaid requests. Final delivery is tracked separately by the courier.</p>
 </main><div id="toast" role="status" hidden></div>
-<script src="/static/desk.js"></script>
+<dialog id="create"><h2>Try a fresh delivery</h2><p>Creates a synthetic shipment in the TMS sandbox.</p>
+<label>Failure reason<select id="newReason"></select></label><label>Language<select id="newLang"></select></label>
+<button id="cancel">Cancel</button> <button id="start">Start conversation</button></dialog><script src="/static/desk.js"></script>
 </body></html>

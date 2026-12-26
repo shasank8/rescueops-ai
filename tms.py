@@ -1,5 +1,8 @@
 """One process per deployment. Every request, including retries, uses the same limiter."""
-import threading, time, random
+
+import threading
+import time
+import random
 from collections import defaultdict, deque
 from hashlib import sha256
 import requests
@@ -24,7 +27,7 @@ def limit(tenant):
                 q.append(now)
                 return
             delay = 60.1 - (now - q[0])
-        time.sleep(max(delay, .01))
+        time.sleep(max(delay, 0.01))
 
 
 class TMS:
@@ -40,10 +43,16 @@ class TMS:
             headers["Idempotency-Key"] = token
         for attempt in range(5):
             limit(self.tenant)
-            delay = .4 * 2**attempt + random.random() * .25
+            delay = 0.4 * 2**attempt + random.random() * 0.25
             try:
-                r = requests.request("GET" if data is None else "POST", BASE + path,
-                                     headers=headers, json=data, timeout=8, allow_redirects=False)
+                r = requests.request(
+                    "GET" if data is None else "POST",
+                    BASE + path,
+                    headers=headers,
+                    json=data,
+                    timeout=8,
+                    allow_redirects=False,
+                )
                 if 200 <= r.status_code < 300:
                     return r.json() if r.content else {}
                 if r.status_code == 429:
@@ -73,5 +82,6 @@ class TMS:
         return self.call("/pincodes/" + code).get("serviceable") is True
 
     def write(self, awb, action):
-        return self.call("/shipments/" + awb + "/" + action["path"],
-                         action["body"], action["id"])
+        return self.call(
+            "/shipments/" + awb + "/" + action["path"], action["body"], action["id"]
+        )
