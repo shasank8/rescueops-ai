@@ -20,7 +20,7 @@
 <article id="detail">
 <div class="panel"><h2 id="current">Select a shipment</h2><button id="take">Take over</button></div>
 <div id="meta"></div>
-<div class="tabs"><button id="chat" class="on">Conversation</button><button id="timeline">Timeline</button></div>
+<div class="tabs"><button id="chat" class="on">Conversation</button><button id="timeline">Timeline</button><a id="customerLink" target="_blank" rel="noopener">Customer view ↗</a></div>
 <div id="feed" aria-live="polite"></div>
 <form id="compose"><div><select id="role" aria-label="Write as"><option value="customer">Customer simulator</option><option value="operator">Operator</option></select><span>Sandbox · use fictional data</span></div><div><input id="msg" required maxlength="700" autocomplete="off" placeholder="Reply as the customer…" aria-label="Your message"><button id="send" aria-label="Send message">➤</button></div></form>
 </article></div>
@@ -30,3 +30,4 @@
 <label>Failure reason<select id="newReason"></select></label><label>Language<select id="newLang"></select></label>
 <button id="cancel">Cancel</button> <button id="start">Start conversation</button></dialog><script src="/static/desk.js"></script>
 </body></html>
+

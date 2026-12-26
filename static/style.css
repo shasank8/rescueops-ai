@@ -9,3 +9,4 @@
 #insights[aria-expanded=true]{background:#d4f6b1}
 @media(max-width:950px){#analysis:not([hidden]){grid-template-columns:1fr}}
 @media(max-width:540px){.heading{flex-wrap:wrap;gap:10px}#insights{padding:9px}}
+#customerLink{margin-left:auto;color:#14694c;font-weight:600;text-decoration:none;font-size:12px;padding:8px 4px}#customerLink:hover{text-decoration:underline}@media(max-width:450px){.tabs button{padding:9px 5px;font-size:12px}}

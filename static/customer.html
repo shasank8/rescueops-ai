@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery chat · RescueOps</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/customer.css">
+</head>
+<body>
+<main class="phone">
+<header><span class="identity">R</span><div><strong>Delivery support</strong><span id="status">Connecting…</span></div></header>
+<div id="thread" aria-live="polite"></div>
+<div id="choices" hidden><button>Yes</button> <button>No</button></div>
+<form id="composer">
+<div><input id="text" aria-label="Message" placeholder="Type a message…" autocomplete="off" required maxlength="700"><button id="send" aria-label="Send">➤</button></div>
+<p>Sandbox chat · Use fictional data only</p>
+</form>
+</main>
+<script src="/static/customer.js"></script>
+</body></html>

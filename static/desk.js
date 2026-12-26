@@ -140,6 +140,7 @@ async function detail() {
     if (!row) return
     const data = await api("chat/" + row.id)
     if (active !== row.id) return
+    $("customerLink").href = "/static/customer.html#" + row.id
     selectedState = data.state
     $("current").textContent = row.brand
     $("meta").textContent = [row.awb, row.city, languages[row.lang], states[data.state]].join(" · ")
@@ -322,3 +323,4 @@ fetch("/static/replay.json").then(r => r.json()).then(rows => {
     }
     $("score").textContent = passed+" / "+total+" cases passed"
 }).catch(() => $("score").textContent = "Replay results unavailable")
+
