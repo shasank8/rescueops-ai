@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RescueOps · Delivery desk</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><strong><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#bafa68"/><path d="M7 12l9-5 9 5v9l-9 5-9-5zM7 12l9 5 9-5M16 17v9M12 10l8 5" fill="none" stroke="#163430" stroke-width="2" stroke-linejoin="round"/></svg>RescueOps</strong><nav><button class="selected" data-filter="">Inbox</button><button data-filter="human">Needs a human</button><button data-filter="resolved">Resolved</button></nav><span class="live" id="live">Connecting</span><span class="avatar">OP</span></header>
+<main>
+<div class="heading"><div><small>LAST MILE &nbsp; / &nbsp; INDIA</small><h1>Delivery recovery</h1></div><button id="refresh">↻ &nbsp; Refresh</button></div>
+<section id="stats"></section>
+<div id="desk">
+<article>
+<div class="panel"><h2>Shipments <b id="count"></b></h2><button id="clear">Reset filters</button></div>
+<div id="filters"><input id="search" placeholder="Search AWB, brand, city" aria-label="Search shipments"><select id="status" aria-label="Status"><option value="">All statuses</option></select><select id="reason" aria-label="Reason"><option value="">All issues</option></select><select id="lang" aria-label="Language"><option value="">Language</option></select></div>
+<div id="list"></div>
+<footer><span id="paging"></span><button id="prev">‹</button><button id="next">›</button></footer>
+</article>
+<article id="detail">
+<div class="panel"><h2 id="current">Select a shipment</h2><button id="take">Take over</button></div>
+<div id="meta"></div>
+<div class="tabs"><button id="chat" class="on">Conversation</button><button id="timeline">Timeline</button></div>
+<div id="feed" aria-live="polite"></div>
+<form id="compose"><div><select id="role" aria-label="Write as"><option value="customer">Customer simulator</option><option value="operator">Operator</option></select><span>Sandbox · use fictional data</span></div><div><input id="msg" required maxlength="700" autocomplete="off" placeholder="Reply as the customer…" aria-label="Your message"><button id="send" aria-label="Send message">➤</button></div></form>
+</article></div>
+<p class="note">Pilot sandbox · Recovery counts accepted reattempts, address changes and prepaid requests. Final delivery is tracked separately by the courier.</p>
+</main><div id="toast" role="status" hidden></div>
+<script src="/static/desk.js"></script>
+</body></html>
